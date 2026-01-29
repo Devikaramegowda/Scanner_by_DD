@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Scanner by DD – Kannada & English OCR</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Google fonts (Kannada friendly) -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Baloo+Tamma+2:wght@400;600&family=Noto+Sans+Kannada:wght@400;600&family=Noto+Serif+Kannada:wght@400;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <h1>📸 Scanner by DD</h1>
+    <div class="subtitle">
+      Capture from mobile camera or select an image → Extract Kannada / English text → Copy, share, or export as PDF.
+    </div>
+
+    <div class="layout">
+      <!-- LEFT: Image upload + OCR controls -->
+      <div>
+        <div class="section">
+          <div class="section-title">1️⃣ Select / Capture Image</div>
+          <div class="upload-area">
+            <!-- Camera (mobile) -->
+            <label for="cameraInput" class="upload-label">📷 Capture from Camera</label>
+            <input
+              type="file"
+              id="cameraInput"
+              accept="image/*"
+              capture="environment"
+            />
+
+            <!-- Gallery -->
+            <label for="imageInput" class="upload-label secondary-label">🖼️ Select from Gallery</label>
+            <input
+              type="file"
+              id="imageInput"
+              accept="image/*"
+            />
+
+            <div class="hint">
+              On mobile: use <b>Capture from Camera</b> to click a photo.<br />
+              On desktop: use <b>Select from Gallery</b> to pick an image file.
+            </div>
+            <img id="preview" alt="Preview" />
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">2️⃣ Run OCR (Text Recognition)</div>
+          <div class="controls">
+            <button id="ocrButton" disabled>🔍 Extract Text (eng + kan)</button>
+            <button id="clearButton" class="secondary">🧹 Clear</button>
+          </div>
+          <div class="progress-bar" id="progressBar">
+            <div class="progress-inner" id="progressInner"></div>
+          </div>
+          <div class="status" id="statusText">No image selected.</div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Text output + actions -->
+      <div>
+        <div class="section">
+          <div class="output-header">
+            <div class="section-title">3️⃣ Extracted Text</div>
+            <select id="fontSelect" class="font-select">
+              <option value="system">Default (System)</option>
+              <option value="Baloo Tamma 2">Baloo Tamma 2 (Kannada)</option>
+              <option value="Noto Sans Kannada">Noto Sans Kannada</option>
+              <option value="Noto Serif Kannada">Noto Serif Kannada</option>
+              <option value="Tunga">Tunga (Windows, local)</option>
+              <option value="Nudi">Nudi (Local install)</option>
+            </select>
+          </div>
+          <textarea id="outputText" placeholder="Recognized text will appear here..."></textarea>
+        </div>
+
+        <div class="section">
+          <div class="section-title">4️⃣ Actions</div>
+          <div class="controls">
+            <button id="copyButton" class="secondary" disabled>📋 Copy Text</button>
+            <button id="shareButton" class="secondary" disabled>📤 Share Text</button>
+            <button id="pdfButton" disabled>📄 Download as PDF</button>
+          </div>
+          <div class="status" id="actionStatus"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tesseract.js (OCR) -->
+  <script src="https://unpkg.com/tesseract.js@5.0.5/dist/tesseract.min.js"></script>
+
+  <!-- External JS -->
+  <script src="script.js"></script>
+</body>
+</html>
